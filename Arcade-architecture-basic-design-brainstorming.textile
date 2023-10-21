@@ -1,13 +1,13 @@
-# user login
-# aws cognito oauth login thru javascript sdk
+#user login
+#aws cognito oauth login thru javascript sdk
 
-# lobby
-# offer playing a game, or looking at stats, or something, a few things to choose from
-# stats are got by user_login
-# keep track of what the user is doing in the cookies, so that if they refresh the page or something they can be right back where they were
-# the following is for playing a game
+#lobby
+#offer playing a game, or looking at stats, or something, a few things to choose from
+#stats are got by user_login
+#keep track of what the user is doing in the cookies, so that if they refresh the page or something they can be right back where they were
+#the following is for playing a game
 
-# game selection
+#game selection
 games = {
     'chess': 'chess',
     'ttt': 'tic_tac_toe',
@@ -15,15 +15,15 @@ games = {
 }  # {input_string: string_of_game_file_name} ie. chess.py, tic_tac_toe.py
 
 game_selection = input()...  # only allow game_selections from games dict
-# also show currently in progress games, and recently played games for convenience
-# maybe as you type the game you want to play, it shows the available options you can use the arrows to scroll thru,
-# like when typing japanese kanji. but point is this ensures you select only available options so thats 2 birds 1 stone
+#also show currently in progress games, and recently played games for convenience
+#maybe as you type the game you want to play, it shows the available options you can use the arrows to scroll thru,
+#like when typing japanese kanji. but point is this ensures you select only available options so thats 2 birds 1 stone
 
 game = importlib.import_module(game_selection)  # import selected game via file name string
 
 num_players, remote, ... = input()...  # get num players and if playing against real person or npc and ive playing remote or local etc.
 
-# player makes a move
+#player makes a move
 while is_invalid:
 
 p_input = input()
@@ -41,12 +41,12 @@ exit()  # end the game (for now)
 end if
 
 if new_state.is_end:
-# game is over. delete database details and keep only the score in the score database
+#game is over. delete database details and keep only the score in the score database
 end if
 
 print_to_screen()  # this sends data to user's frontend
 
-# send data to 2nd player
+#send data to 2nd player
 if num_players > 1:
 import multiplayer
 multiplayer.send(new_state)
@@ -55,8 +55,8 @@ npc_move_data = game.npc(new_state)
 
 return npc_move_data if it exists
 
-# meanwhile elsewhere we have a websocket open waiting for the other player to make their move, and when they do it will run a lambda that does something like the above.
-# end of program basically
+#meanwhile elsewhere we have a websocket open waiting for the other player to make their move, and when they do it will run a lambda that does something like the above.
+#end of program basically
 
 
 tools i plan to use for this stuff:
